@@ -59,13 +59,16 @@ motherboard.forEach ((product) => {
         motherboardCost = product.price;
         costCalculations ();
         
-        motherboardSidebarBtn.innerHTML = '<div class="spinner"></div><p>Loading image...</p>';
+        motherboardSidebarBtn.innerHTML = '<div class="spinner" aria-label="loading image"></div><p>Loading image...</p>';
 
         const motherboardImg = new Image();
         motherboardImg.alt = "selected motherboard";
         motherboardImg.onload = () => {
           motherboardSidebarBtn.innerHTML = "";
           motherboardSidebarBtn.appendChild(motherboardImg);
+        }
+        motherboardImg.onerror = () => {
+          motherboardSidebarBtn.innerHTML = '<div class="image-error" aria-label="failed to load image">X</div><p>Failed to load image!</p>'
         }
 
         motherboardImg.src = product.image;
@@ -143,13 +146,16 @@ processor.forEach ((product) => {
         processorCost = product.price;
         costCalculations ();
         
-        cpuSidebarBtn.innerHTML = '<div class="spinner"></div><p>Loading image...</p>';
+        cpuSidebarBtn.innerHTML = '<div class="spinner" aria-label="loading image"></div><p>Loading image...</p>';
 
         const cpuImg = new Image();
         cpuImg.alt = "selected processor";
         cpuImg.onload = () => {
           cpuSidebarBtn.innerHTML = "";
           cpuSidebarBtn.appendChild(cpuImg);
+        }
+        cpuImg.onerror = () => {
+          cpuSidebarBtn.innerHTML = '<div class="image-error" aria-label="failed to load image">X</div><p>Failed to load image!</p>'
         }
 
         cpuImg.src = product.image;
@@ -228,13 +234,16 @@ graphicsCard.forEach ((product) => {
         graphicsCardCost = product.price;
         costCalculations ();
         
-        gpuSidebarBtn.innerHTML = '<div class="spinner"></div><p>Loading image...</p>';
+        gpuSidebarBtn.innerHTML = '<div class="spinner" aria-label="loading image"></div><p>Loading image...</p>';
 
         const gpuImg = new Image();
         gpuImg.alt = "selected graphics card";
         gpuImg.onload = () => {
           gpuSidebarBtn.innerHTML = "";
           gpuSidebarBtn.appendChild(gpuImg);
+        }
+        gpuImg.onerror = () => {
+          gpuSidebarBtn.innerHTML = '<div class="image-error" aria-label="failed to load image">X</div><p>Failed to load image!</p>'
         }
 
         gpuImg.src = product.image;
@@ -310,13 +319,16 @@ storage.forEach ((product) => {
         storageCost = product.price;
         costCalculations ();
       
-        storageSidebarBtn.innerHTML = '<div class="spinner"></div><p>Loading image...</p>';
+        storageSidebarBtn.innerHTML = '<div class="spinner" aria-label="loading image"></div><p>Loading image...</p>';
 
         const storageImg = new Image();
         storageImg.alt = "selected storage";
         storageImg.onload = () => {
           storageSidebarBtn.innerHTML = "";
           storageSidebarBtn.appendChild(storageImg);
+        }
+        storageImg.onerror = () => {
+          storageSidebarBtn.innerHTML = '<div class="image-error" aria-label="failed to load image">X</div><p>Failed to load image!</p>'
         }
 
         storageImg.src = product.image;
@@ -393,13 +405,16 @@ memory.forEach ((product) => {
         memoryCost = product.price;
         costCalculations ();
       
-        ramSidebarBtn.innerHTML = '<div class="spinner"></div><p>Loading image...</p>';
+        ramSidebarBtn.innerHTML = '<div class="spinner" aria-label="loading image"></div><p>Loading image...</p>';
 
         const ramImg = new Image();
         ramImg.alt = "selected memory";
         ramImg.onload = () => {
           ramSidebarBtn.innerHTML = "";
           ramSidebarBtn.appendChild(ramImg);
+        }
+        ramImg.onerror = () => {
+          ramSidebarBtn.innerHTML = '<div class="image-error" aria-label="failed to load image">X</div><p>Failed to load image!</p>'
         }
 
         ramImg.src = product.image;
@@ -459,13 +474,16 @@ powerSupply.forEach ((product) => {
         powerSupplyCost = product.price;
         costCalculations ();
 
-        psuSidebarBtn.innerHTML = '<div class="spinner"></div><p>Loading image...</p>';
+        psuSidebarBtn.innerHTML = '<div class="spinner" aria-label="loading image"></div><p>Loading image...</p>';
 
         const psuImg = new Image();
         psuImg.alt = "selected power supply";
         psuImg.onload = () => {
           psuSidebarBtn.innerHTML = "";
           psuSidebarBtn.appendChild(psuImg);
+        }
+        psuImg.onerror = () => {
+          psuSidebarBtn.innerHTML = '<div class="image-error" aria-label="failed to load image">X</div><p>Failed to load image!</p>'
         }
 
         psuImg.src = product.image;
@@ -525,13 +543,16 @@ caseTower.forEach ((product) => {
         caseCost = product.price;
         costCalculations ();
 
-        caseSidebarBtn.innerHTML = '<div class="spinner"></div><p>Loading image...</p>';
+        caseSidebarBtn.innerHTML = '<div class="spinner" aria-label="loading image"></div><p>Loading image...</p>';
 
         const caseImg = new Image();
         caseImg.alt = "selected case";
         caseImg.onload = () => {
           caseSidebarBtn.innerHTML = "";
           caseSidebarBtn.appendChild(caseImg);
+        }
+        caseImg.onerror = () => {
+          caseSidebarBtn.innerHTML = '<div class="image-error" aria-label="failed to load image">X</div><p>Failed to load image!</p>'
         }
 
         caseImg.src = product.image;
@@ -547,7 +568,7 @@ document.querySelector('.js-case-sidebar-container').addEventListener('click', (
   })
 })
 
-// ==================== Cpu cooler ====================
+// ==================== Cooler ====================
 
 let coolersListHTML =  '';
 
@@ -594,13 +615,16 @@ coolers.forEach ((product) => {
         coolerCost = product.price;
         costCalculations ();
 
-        coolerSidebarBtn.innerHTML = '<div class="spinner"></div><p>Loading image...</p>';
+        coolerSidebarBtn.innerHTML = '<div class="spinner" aria-label="loading image"></div><p>Loading image...</p>';
 
         const coolerImg = new Image();
         coolerImg.alt = "selected cooler";
         coolerImg.onload = () => {
           coolerSidebarBtn.innerHTML = "";
           coolerSidebarBtn.appendChild(coolerImg);
+        }
+        coolerImg.onerror = () => {
+          coolerSidebarBtn.innerHTML = '<div class="image-error" aria-label="failed to load image">X</div><p>Failed to load image!</p>'
         }
 
         coolerImg.src = product.image;
