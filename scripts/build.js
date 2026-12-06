@@ -76,14 +76,14 @@ motherboard.forEach ((product) => {
     });
    });
 });
-
+/*
 document.querySelector('.js-motherboard-sidebar-container').addEventListener('click', () => {
   document.querySelector('.js-motherboard-section').scrollIntoView({
     behavior: 'smooth',
     block: 'start'
   })
 })
-
+*/
 // ==================== processor ====================
 
 let processorListHTML = '';
@@ -163,14 +163,14 @@ processor.forEach ((product) => {
     })
   });
 });
-
+/*
 document.querySelector('.js-cpu-sidebar-container').addEventListener('click', () => {
   document.querySelector('.js-cpu-section').scrollIntoView({
     behavior: 'smooth',
     block: 'start'
   })
 })
-
+*/
 // ==================== GPU ====================
 
 let graphicsCardListHTML = '';
@@ -251,14 +251,14 @@ graphicsCard.forEach ((product) => {
     });
   });
 });
-
+/*
 document.querySelector('.js-gpu-sidebar-container').addEventListener('click', () => {
   document.querySelector('.js-gpu-section').scrollIntoView({
     behavior: 'smooth',
     block: 'start'
   })
 })
-
+*/
 // ==================== storage ====================
 
 let storageListHTML = '';
@@ -336,14 +336,14 @@ storage.forEach ((product) => {
     });
   });
 });
-
+/*
 document.querySelector('.js-storage-sidebar-container').addEventListener('click', () => {
   document.querySelector('.js-storage-section').scrollIntoView({
     behavior: 'smooth',
     block: 'start'
   })
 })
-
+*/
 // ==================== RAM ====================
 
 let memoryListHTML = '';
@@ -422,14 +422,14 @@ memory.forEach ((product) => {
     });
   });
 });
-
+/*
 document.querySelector('.js-ram-sidebar-container').addEventListener('click', () => {
   document.querySelector('.js-ram-section').scrollIntoView({
     behavior: 'smooth',
     block: 'start'
   })
 })
-
+*/
 // ==================== PSU ====================
 
 let  powerSupplyListHTML = '';
@@ -491,14 +491,14 @@ powerSupply.forEach ((product) => {
     });
   });
 });
-
+/*
 document.querySelector('.js-psu-sidebar-container').addEventListener('click', () => {
   document.querySelector('.js-psu-section').scrollIntoView({
     behavior: 'smooth',
     block: 'start'
   })
 })
-
+*/
 // ==================== Case ====================
 
 let caseListHTML = '';
@@ -560,14 +560,14 @@ caseTower.forEach ((product) => {
     });
   });
 });
-
+/*
 document.querySelector('.js-case-sidebar-container').addEventListener('click', () => {
   document.querySelector('.js-case-section').scrollIntoView({
     behavior: 'smooth',
     block: 'start'
   })
 })
-
+*/
 // ==================== Cooler ====================
 
 let coolersListHTML =  '';
@@ -632,111 +632,115 @@ coolers.forEach ((product) => {
     });
   });
 });
-
+/*
 document.querySelector('.js-cooler-sidebar-container').addEventListener('click', () => {
   document.querySelector('.js-cooler-section').scrollIntoView({
     behavior: 'smooth',
     block: 'start'
   })
 })
-
+*/
 // ==================== Cost Summary ====================
 
 let totalCost = 0;
 
 function costCalculations () {
-totalCost = motherboardCost + processorCost + graphicsCardCost + storageCost + memoryCost + powerSupplyCost + caseCost + coolerCost;
-rendCostTable ();
+  totalCost = motherboardCost + processorCost + graphicsCardCost + storageCost + memoryCost + powerSupplyCost + caseCost + coolerCost;
+  rendCostTable ();
 }
 
 function rendCostTable () {
+  let costSummaryHTML = `
+  <table aria-labelledby="cost-heading-id" class="cost-table"> 
+    <tbody>
+      <tr class="cost-element">
+        <th>
+          Motherboard :
+        </th>
+        <td class="cost">
+          ${motherboardCost === 0 ? 'Please select a motherboard' : `&#x20B9; ${formatCurrency(motherboardCost)}`}
+        </td>
+      </tr>
+    
+      <tr class="cost-element">
+        <th>
+          Processor :
+        </th>
+        <td class="cost">
+          ${processorCost === 0 ? 'Please select a processor' : `&#x20B9; ${formatCurrency(processorCost)}`}
+        </td>
+      </tr>
+    
+      <tr class="cost-element">
+        <th>
+          Graphics Card :
+        </th>
+        <td class="cost"> 
+          ${graphicsCardCost === 0 ? 'Please select a graphics card' : `&#x20B9; ${formatCurrency(graphicsCardCost)}`}
+        </td>
+      </tr>
+    
+      <tr class="cost-element">
+        <th>
+          Storage : 
+        </th>
+        <td class="cost">
+          ${storageCost === 0 ? 'Please select a storage' : `&#x20B9; ${formatCurrency(storageCost)}`}
+        </td>
+      </tr>
+    
+      <tr class="cost-element">
+        <th>
+          Memory :
+        </th>
+        <td class="cost">
+          ${memoryCost === 0 ? 'Please select a memory' : `&#x20B9; ${formatCurrency(memoryCost)}`}
+        </td>
+      </tr>
+      
+      <tr class="cost-element">
+        <th> 
+          Power Supply :
+        </th>
+        <td class="cost">
+          ${powerSupplyCost === 0 ? 'Please select a power supply' : `&#x20B9; ${formatCurrency(powerSupplyCost)}`}
+        </td>
+      </tr>
+    
+      <tr class="cost-element">
+        <th>
+          Case  :
+        </th>
+        <td class="cost">
+          ${caseCost === 0 ? 'Please select a case' : `&#x20B9; ${formatCurrency(caseCost)}`}
+        </td>
+      </tr>
+    
+      <tr class="cost-element">
+        <th>
+          Cooler  :
+        </th>
+        <td class="cost">
+          ${coolerCost === 0 ? 'Please select a cooler' : `&#x20B9; ${formatCurrency(coolerCost)}`}
+        </td>
+      </tr>
+    
+      <tr class="total-cost-bar">
+        <th>
+          Total :
+        </th>
+        <td class="cost">
+          &#x20B9; ${formatCurrency(totalCost)}
+        </td>
+      </tr>
+    </tbody>
+  </table>
+  `;
 
-let costSummaryHTML = `
-  
-  <div class="cost-element">
-    <p>
-      Motherboard :
-    </p>
-    <p class="cost">
-      &#x20B9; ${formatCurrency(motherboardCost)}
-    </p>
-  </div>
-
-  <div class="cost-element">
-    <p>
-      Processor :
-    </p>
-    <p class="cost">
-      &#x20B9; ${formatCurrency(processorCost)}
-    </p>
-  </div>
-
-  <div class="cost-element">
-    <p>
-      Graphics Card :
-    </p>
-    <p class="cost"> 
-      &#x20B9; ${formatCurrency(graphicsCardCost)}
-    </p>
-  </div>
-
-  <div class="cost-element">
-    <p>
-      Storage : 
-    </p>
-    <p class="cost">
-      &#x20B9; ${formatCurrency(storageCost)}
-    </p>
-  </div>
-
-  <div class="cost-element">
-    <p>
-      Memory :
-    </p>
-    <p class="cost">
-      &#x20B9;  ${formatCurrency(memoryCost)}
-    </p>
-  </div>
-  
-  <div class="cost-element">
-    <p> 
-      Power Supply :
-    </p>
-    <p class="cost">
-      &#x20B9; ${formatCurrency(powerSupplyCost)}
-    </p>
-  </div>
-
-  <div class="cost-element">
-    <p>
-      Case  :
-    </p>
-    <p class="cost">
-      &#x20B9; ${formatCurrency(caseCost)}
-    </p>
-  </div>
-
-  <div class="cost-element">
-    <p>
-      Cooler  :
-    </p>
-    <p class="cost">
-      &#x20B9; ${formatCurrency(coolerCost)}
-    </p>
-  </div>
-
-  <div class="cost-bar">
-    <p>
-      Total :
-    </p>
-    <p class="cost">
-      &#x20B9; ${formatCurrency(totalCost)}
-    </p>
-  </div>
-`;
-
-document.querySelector('.js-section-2').innerHTML = costSummaryHTML;
+  document.querySelector('.js-cost-table-container').innerHTML = costSummaryHTML;
 }
+
+rendCostTable();
 
 function formatCurrency (cost) {
   const costString = cost.toLocaleString("en-IN", {style:"currency", currency: "INR", maximumFractionDigits: 0 });
@@ -763,3 +767,115 @@ document.querySelectorAll('.js-sidebar-button').forEach ((button) => {
     });
   });
 });
+
+// ==================== side bar nav ====================
+
+let viewportObserver = true
+let scrollTimerPage = null
+
+document.querySelectorAll('.js-sidebar-button').forEach((button) => {
+  button.addEventListener('click', () => {
+    let sectionHeader;
+    if (button.dataset.target === "motherboard-sub-section") {
+      sectionHeader = '.js-motherboard-section';
+    } else if (button.dataset.target === "cpu-sub-section") {
+      sectionHeader = '.js-cpu-section';
+    } else if (button.dataset.target === "gpu-sub-section") {
+      sectionHeader = '.js-gpu-section';
+    } else if (button.dataset.target === "storage-sub-section") {
+      sectionHeader = '.js-storage-section';
+    } else if (button.dataset.target === "ram-sub-section") {
+      sectionHeader = '.js-ram-section';
+    } else if (button.dataset.target === "psu-sub-section") {
+      sectionHeader = '.js-psu-section';
+    } else if (button.dataset.target === "case-sub-section") {
+      sectionHeader = '.js-case-section';
+    } else if (button.dataset.target === "cooler-sub-section") {
+      sectionHeader = '.js-cooler-section';
+    } else {
+      return;
+    }
+    viewportObserver =  false;
+    clearTimeout(scrollTimerPage);
+
+    document.querySelector(sectionHeader).scrollIntoView({
+      behavior: 'smooth',
+      block: 'start'
+    })
+
+    scrollTimerPage = setTimeout(() => {
+      viewportObserver = true;
+    }, 700)
+  })
+})
+
+// ==================== side scroll (mobile) ====================
+
+const mobileQuery = window.matchMedia("(max-width: 575px)");
+let activeObserver = null;
+let currentTargetId = null;
+let scrollTimerNavBar = null;
+
+function setActiveSidebarButton(targetId) {
+  if (!viewportObserver) return;
+  if (!targetId || targetId === currentTargetId) return;
+  currentTargetId = targetId;
+
+  const btns = document.querySelectorAll('.js-sidebar-button');
+  let activeBtn = null;
+
+  btns.forEach((btn) => {
+    const isMatch = btn.dataset.target === targetId;
+    btn.classList.toggle('is-active', isMatch);
+    if (isMatch) {
+      activeBtn = btn;
+    }
+  });
+
+  // debounce scroll - intersectionobserver trigger multiple time when section enters viewport, which triggers scrollIntoview multiple times. Multiple behaviour smooth cancel each other out. behaviour: 'auto' works.
+
+  if (activeBtn) {
+    clearTimeout(scrollTimerNavBar);
+    // Wait briefly for fast page scrolling to settle before smooth-scrolling the sidebar
+    console.log(`scrolling to ${activeBtn.dataset.target}`)
+    scrollTimerNavBar = setTimeout(() => {
+      activeBtn.scrollIntoView({
+        behavior: 'auto',
+        block: 'nearest',
+        inline: 'center',
+      });
+    }, 80);
+  }
+}
+
+function handleMobileCheck (e) {
+  if (activeObserver) {
+    activeObserver.disconnect();
+    activeObserver = null;
+  }
+
+  if (!e.matches) return;
+
+  const sections = document.querySelectorAll('.js-sub-heading');
+
+  // Triggers when a section heading enters the upper half of the viewport
+  const observerOption = {
+    root: null,
+    rootMargin: '-120px 0px -55% 0px',
+    threshold: 0
+  };
+
+  activeObserver = new IntersectionObserver((entries) => {
+    entries.forEach((entry) => {
+      if (entry.isIntersecting) {
+        const id = entry.target.getAttribute('id');
+        setActiveSidebarButton(id);
+      }
+    });
+  }, observerOption);
+
+  sections.forEach((section) => activeObserver.observe(section));
+}
+
+mobileQuery.addEventListener("change", handleMobileCheck)
+handleMobileCheck(mobileQuery);

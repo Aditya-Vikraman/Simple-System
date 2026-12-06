@@ -68,7 +68,8 @@
   .info-sidebar {
     display: flex;
     flex-wrap: nowrap;
-    overflow: auto;
+    overflow-x: auto;
+    /* scrollbar-color:#3b82f6 #e2e8f0 ; */
     /* justify-content: safe space-around; */
     padding: 2px 0px;
   }  
