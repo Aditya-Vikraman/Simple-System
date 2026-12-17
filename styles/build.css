@@ -62,6 +62,7 @@ body {
 
 .options {
   padding: 5px 0px 5px 20px;
+  list-style-type: none;
 }
 
 @media (max-width: 575px) {
@@ -71,8 +72,19 @@ body {
 }
 
 .options p {
-  cursor: pointer;
   padding: 2px 10px;
+}
+
+.options-list-button {
+  font-family: Poppins, Arial;
+  font-size: 1.01rem;
+  text-align: start;
+
+  background-color: transparent;
+
+  border: 1px solid #a5a5a5;
+
+  cursor: pointer;
 }
 
 .motherboard-button:hover, .cpu-button:hover, .gpu-button:hover, .storage-button:hover, .ram-button:hover, .psu-button:hover, .case-button:hover, .cooler-button:hover {
@@ -103,7 +115,7 @@ body {
   box-shadow: 2px 0px 5px rgba(0, 0, 0, 0.5);
 
   position: absolute;
-  top: 28px;
+  top: 100%;
 
   opacity: 0;
   transition: opacity 0.15s;
@@ -215,11 +227,6 @@ body {
   transition: margin 0.15s;
 }
 
-.sidebar-button.is-active {
-  background-color: rgb(220, 220, 220);
-  outline: 2px solid #ffffff;
-}
-
 .sidebar-button:hover {
   margin: auto 10px;
 }
@@ -264,6 +271,11 @@ body {
     margin: auto 15px;
     
     flex: 0 0 auto;
+  }
+
+  .sidebar-button.is-active {
+    background-color: rgb(220, 220, 220);
+    outline: 2px solid #ffffff;
   }
 
   .sidebar-button:hover {

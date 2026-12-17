@@ -4,14 +4,14 @@ let motherboardListHTML = '';
 
 motherboard.forEach ((product) => {
   motherboardListHTML += `
-    <div class="motherboard-container js-motherboard-container motherboard-container-${product.socket}">
-      <p class="motherboard-button js-motherboard-button">
+    <li class="motherboard-container js-motherboard-container motherboard-container-${product.socket}">
+      <button class="options-list-button motherboard-button js-motherboard-button" aria-pressed="false">
       ${product.name} (${product.socket} Socket) (${product.size})
-      </p>
+      </button>
       <p class="motherboard-info">
       ${product.info} <br> Price: &#x20B9; ${formatCurrency(product.price)}
       </p> 
-    </div>
+    </li>
   `;
 });
 
@@ -41,10 +41,12 @@ motherboardListButtons.forEach ((button) => {
       if (button.classList.contains('selected-motherboard')) {
         button.classList.remove('selected-motherboard');
         button.classList.add('motherboard-button');
+        button.setAttribute('aria-pressed', "false");
       }
     });
     button.classList.add('selected-motherboard');
     button.classList.remove('motherboard-button');
+    button.setAttribute('aria-pressed', "true");
   })
 });
 
@@ -90,16 +92,16 @@ let processorListHTML = '';
 
 processor.forEach ((product) => {
   processorListHTML += `
-    <div class="cpu-container js-cpu-container cpu-container-${product.socket}">
-      <p class="cpu-button js-cpu-button">
+    <li class="cpu-container js-cpu-container cpu-container-${product.socket}">
+      <button class="options-list-button cpu-button js-cpu-button" aria-pressed="false">
         ${product.brand} ${product.name} ${product.core} (${product.socket})
-      </p>
+      </button>
       <p class="cpu-info">
         ${product.info} 
         <br> Power: ${product.power}
         <br> Price: &#x20B9; ${formatCurrency(product.price)}
       </p>
-    </div>
+    </li>
   `
 });
 
@@ -128,10 +130,12 @@ cpuListButtons.forEach ((button) => {
       if (button.classList.contains('selected-cpu')) {
         button.classList.remove('selected-cpu');
         button.classList.add('cpu-button');
+        button.setAttribute('aria-pressed', "false");
       }
     });
     button.classList.add('selected-cpu');
     button.classList.remove('cpu-button');
+    button.setAttribute('aria-pressed', "true");
   })
 });
 
@@ -177,16 +181,16 @@ let graphicsCardListHTML = '';
 
 graphicsCard.forEach ((product) => {
   graphicsCardListHTML += `
-    <div class="gpu-container js-gpu-container gpu-container-${product.brand}">
-      <p class="gpu-button js-gpu-button">
+    <li class="gpu-container js-gpu-container gpu-container-${product.brand}">
+      <button class="options-list-button gpu-button js-gpu-button" aria-pressed="false">
         ${product.manufacturer} ${product.brand} ${product.name}
-      </p>
+      </button>
       <p class="gpu-info">
         ${product.info}, ${product.power}
         <br> Recommended PSU: ${product.psu}
         <br> Price: &#x20B9; ${formatCurrency(product.price)}
       </p>
-    </div>
+    </li>
   `;
 });
 
@@ -216,10 +220,12 @@ gpuListButtons.forEach ((button) => {
       if (button.classList.contains('selected-gpu')) {
         button.classList.remove('selected-gpu');
         button.classList.add('gpu-button');
+        button.setAttribute('aria-pressed', "false");
       }
     });
     button.classList.add('selected-gpu');
     button.classList.remove('gpu-button');
+    button.setAttribute('aria-pressed', "true");
   });
 });
 
@@ -265,14 +271,14 @@ let storageListHTML = '';
 
 storage.forEach ((product) => {
   storageListHTML += `
-  <div class="storage-container js-storage-container storage-container-${product.space}">
-    <p class="storage-button js-storage-button">
+  <li class="storage-container js-storage-container storage-container-${product.space}">
+    <button class="options-list-button storage-button js-storage-button" aria-pressed="false">
       ${product.name} ${product.space} ${product.formFactor} ${product.interface}
-    </p>
+    </button>
     <p class="storage-info">
       Price: &#x20B9; ${formatCurrency(product.price)}
     </p>
-  </div>
+  </li>
   `
 });
 
@@ -301,10 +307,12 @@ storageListButtons.forEach ((button) => {
       if (button.classList.contains('selected-storage')) {
         button.classList.remove('selected-storage');
         button.classList.add('storage-button');
+        button.setAttribute('aria-pressed', "false");
       }
     });
     button.classList.add('selected-storage');
     button.classList.remove('storage-button');
+    button.setAttribute('aria-pressed', "true");
   });
 });
 
@@ -350,14 +358,14 @@ let memoryListHTML = '';
 
 memory.forEach ((product) => {
   memoryListHTML += `
-    <div class="ram-container js-ram-container ram-container-${product.type}">
-      <p class="ram-button js-ram-button">
+    <li class="ram-container js-ram-container ram-container-${product.type}">
+      <button class="options-list-button ram-button js-ram-button" aria-pressed="false">
         ${product.name} ${product.space} ${product.type}
-      </p>
+      </button>
       <p class="ram-info">
         ${product.info} <br> Price: &#x20B9; ${formatCurrency(product.price)}
       </p>
-    </div>
+    </li>
   `;
 });
 
@@ -387,10 +395,12 @@ memoryListButtons.forEach ((button) => {
       if (button.classList.contains('selected-ram')) {
         button.classList.remove('selected-ram');
         button.classList.add('ram-button');
+        button.setAttribute('aria-pressed', "false");
       }
     });
     button.classList.add('selected-ram');
     button.classList.remove('ram-button');
+    button.setAttribute('aria-pressed', "true");
   });
 });
 
@@ -436,14 +446,14 @@ let  powerSupplyListHTML = '';
 
 powerSupply.forEach ((product) => {
   powerSupplyListHTML += `
-  <div class="psu-container">
-    <p class="psu-button js-psu-button">
+  <li class="psu-container">
+    <button class="options-list-button psu-button js-psu-button" aria-pressed="false">
       ${product.manufacturer} ${product.name} ${product.wattage} ${product.efficiency} ${product.modular}
-    </p>
+    </button>
     <p class="psu-info">
       Price: &#x20B9; ${formatCurrency(product.price)}
     </p>
-  </div>
+  </li>
   `
 });
 
@@ -456,10 +466,12 @@ powerSupplyListButtons.forEach ((button) => {
       if (button.classList.contains('selected-psu')) {
         button.classList.remove('selected-psu');
         button.classList.add('psu-button');
+        button.setAttribute('aria-pressed', "false");
       }
     });
     button.classList.add('selected-psu');
     button.classList.remove('psu-button');
+    button.setAttribute('aria-pressed', "true");
   });
 });
 
@@ -505,14 +517,14 @@ let caseListHTML = '';
 
 caseTower.forEach ((product) => {
   caseListHTML += `
-  <div class="case-container">
-    <p class="case-button js-case-button">
+  <li class="case-container">
+    <button class="options-list-button case-button js-case-button" aria-pressed="false">
       ${product.name} ${product.type}
-    </p>
+    </button>
     <p class="case-info">
       Price: &#x20B9; ${formatCurrency(product.price)}
     </p>
-  </div>
+  </li>
   `
 });
 
@@ -525,10 +537,12 @@ caseListButtons.forEach ((button) => {
       if (button.classList.contains('selected-case')) {
         button.classList.remove('selected-case');
         button.classList.add('case-button');
+        button.setAttribute('aria-pressed', "false");
       }
     });
     button.classList.add('selected-case');
     button.classList.remove('case-button');
+    button.setAttribute('aria-pressed', "true");
   });
 });
 
@@ -574,16 +588,16 @@ let coolersListHTML =  '';
 
 coolers.forEach ((product) => {
   coolersListHTML += `
-  <div class="cooler-container">
-    <p class="cooler-button js-cooler-button">
+  <li class="cooler-container">
+    <button class="options-list-button cooler-button js-cooler-button" aria-pressed="false">
       ${product.manufacturer} ${product.name} 
-    </p>
+    </button>
     <p class="cooler-info">
       ${product.info} 
       <br> ${product.tdp} TDP
       <br> Price: &#x20B9; ${formatCurrency(product.price)}
     </p>
-  </div>
+  </li>
   `
 });
 
@@ -597,10 +611,12 @@ coolersListButtons.forEach ((button) => {
       if (button.classList.contains('selected-cooler')) {
         button.classList.remove('selected-cooler');
         button.classList.add('cooler-button');
+        button.setAttribute('aria-pressed', "false");
       }
     });
     button.classList.add('selected-cooler');
     button.classList.remove('cooler-button');
+    button.setAttribute('aria-pressed', "true");
   });
 });
 
@@ -795,6 +811,7 @@ document.querySelectorAll('.js-sidebar-button').forEach((button) => {
     } else {
       return;
     }
+
     viewportObserver =  false;
     clearTimeout(scrollTimerPage);
 
@@ -811,15 +828,17 @@ document.querySelectorAll('.js-sidebar-button').forEach((button) => {
 
 // ==================== side scroll (mobile) ====================
 
-const mobileQuery = window.matchMedia("(max-width: 575px)");
+const mediaQuery = window.matchMedia("(max-width: 575px)");
 let activeObserver = null;
 let currentTargetId = null;
-let scrollTimerNavBar = null;
+// let scrollTimerNavBar = null;
 
 function setActiveSidebarButton(targetId) {
-  if (!viewportObserver) return;
+  // if (!viewportObserver) return;
   if (!targetId || targetId === currentTargetId) return;
   currentTargetId = targetId;
+
+  const sidebarContainer = document.querySelector('.js-sidebar-container');
 
   const btns = document.querySelectorAll('.js-sidebar-button');
   let activeBtn = null;
@@ -832,19 +851,25 @@ function setActiveSidebarButton(targetId) {
     }
   });
 
-  // debounce scroll - intersectionobserver trigger multiple time when section enters viewport, which triggers scrollIntoview multiple times. Multiple behaviour smooth cancel each other out. behaviour: 'auto' works.
+  // debounce scroll - intersectionobserver trigger multiple time when section enters viewport (for multiple value of threshold), which triggers scrollIntoview multiple times. Multiple behaviour smooth cancel each other out. behaviour: 'auto' works.
 
   if (activeBtn) {
-    clearTimeout(scrollTimerNavBar);
+    // clearTimeout(scrollTimerNavBar);
     // Wait briefly for fast page scrolling to settle before smooth-scrolling the sidebar
-    console.log(`scrolling to ${activeBtn.dataset.target}`)
-    scrollTimerNavBar = setTimeout(() => {
-      activeBtn.scrollIntoView({
-        behavior: 'auto',
-        block: 'nearest',
-        inline: 'center',
-      });
-    }, 80);
+    // console.log(`scrolling to ${activeBtn.dataset.target}`);
+    // scrollTimerNavBar = setTimeout(() => {
+      sidebarContainer.scrollTo({
+        left: activeBtn.offsetLeft-(sidebarContainer.clientWidth/2) + (activeBtn.offsetWidth/2),
+        behavior: "smooth"
+      })
+    // }, 80);
+    // scrollTimerNavBar = setTimeout(() => {
+    //   activeBtn.scrollIntoView({
+    //     behavior: 'smooth',
+    //     block: 'nearest',
+    //     inline: 'center',
+    //   });
+    // }, 80);
   }
 }
 
@@ -868,8 +893,11 @@ function handleMobileCheck (e) {
   activeObserver = new IntersectionObserver((entries) => {
     entries.forEach((entry) => {
       if (entry.isIntersecting) {
-        const id = entry.target.getAttribute('id');
-        setActiveSidebarButton(id);
+        if (viewportObserver) {
+          const id = entry.target.getAttribute('id');
+          // console.log(id)
+          setActiveSidebarButton(id);
+        }
       }
     });
   }, observerOption);
@@ -877,5 +905,5 @@ function handleMobileCheck (e) {
   sections.forEach((section) => activeObserver.observe(section));
 }
 
-mobileQuery.addEventListener("change", handleMobileCheck)
-handleMobileCheck(mobileQuery);
+mediaQuery.addEventListener("change", handleMobileCheck)
+handleMobileCheck(mediaQuery);
